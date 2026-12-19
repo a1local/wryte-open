@@ -14,7 +14,7 @@
   <a href="https://github.com/a1local/wryte-open/archive/refs/heads/main.zip"><strong>Download Wryte Open (ZIP)</strong></a>
   &nbsp; · &nbsp; <a href="docs/format.md">File format</a>
   &nbsp; · &nbsp; <a href="docs/developers.md">Developer guide</a>
-  &nbsp; · &nbsp; <a href="https://wryte.net/open/">Website (coming soon)</a>
+  &nbsp; · &nbsp; <a href="https://wryte.net/open/">Wryte Open on wryte.net</a>
 </p>
 
 ## Open your book
