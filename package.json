@@ -1,0 +1,11 @@
+{
+  "name": "wryte-open",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read Wryte manuscripts and recover text offline.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "bin": { "wryte-open": "cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}

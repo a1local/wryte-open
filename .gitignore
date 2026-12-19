@@ -1,0 +1,17 @@
+.DS_Store
+build/
+node_modules/
+__pycache__/
+*.log
+.env*
+*.zip
+*.pem
+*.p12
+*.p8
+
+*.wryte/
+*.quire/
+*.rtfd/
+*.rtf
+!examples/**/
+!examples/**/*.rtf

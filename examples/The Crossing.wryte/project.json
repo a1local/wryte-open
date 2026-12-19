@@ -1,0 +1,96 @@
+{
+  "formatVersion": 1,
+  "id": "023C922E-E799-4A11-91AA-000000000100",
+  "title": "The Crossing",
+  "author": "Alex Example",
+  "roots": [
+    {
+      "id": "023C922E-E799-4A11-91AA-000000000001",
+      "title": "Manuscript",
+      "kind": "folder",
+      "children": [
+        {
+          "id": "023C922E-E799-4A11-91AA-000000000002",
+          "title": "The ferry",
+          "kind": "folder",
+          "children": [
+            {
+              "id": "023C922E-E799-4A11-91AA-000000000003",
+              "title": "Departure",
+              "kind": "text",
+              "children": [],
+              "includeInCompile": true,
+              "snapshots": [
+                {
+                  "id": "023C922E-E799-4A11-91AA-000000000007",
+                  "title": "First pass",
+                  "date": "2026-01-04T04:30:00Z",
+                  "wordCount": 5
+                }
+              ]
+            },
+            {
+              "id": "023C922E-E799-4A11-91AA-000000000004",
+              "title": "Across the river",
+              "kind": "text",
+              "children": [],
+              "includeInCompile": true
+            }
+          ],
+          "includeInCompile": true
+        },
+        {
+          "id": "023C922E-E799-4A11-91AA-000000000005",
+          "title": "An earlier ending",
+          "kind": "text",
+          "children": [],
+          "includeInCompile": false
+        }
+      ],
+      "includeInCompile": true,
+      "role": "draft"
+    },
+    {
+      "id": "023C922E-E799-4A11-91AA-000000000006",
+      "title": "Research",
+      "kind": "folder",
+      "children": [
+        {
+          "id": "023C922E-E799-4A11-91AA-000000000008",
+          "title": "Timetable",
+          "kind": "text",
+          "children": [],
+          "includeInCompile": true
+        }
+      ],
+      "includeInCompile": true,
+      "role": "research"
+    },
+    {
+      "id": "023C922E-E799-4A11-91AA-000000000009",
+      "title": "Trash",
+      "kind": "folder",
+      "children": [
+        {
+          "id": "023C922E-E799-4A11-91AA-000000000010",
+          "title": "Cut scene",
+          "kind": "text",
+          "children": [],
+          "includeInCompile": true
+        }
+      ],
+      "includeInCompile": true,
+      "role": "trash"
+    }
+  ],
+  "comments": [
+    {
+      "id": "023C922E-E799-4A11-91AA-000000000011",
+      "itemID": "023C922E-E799-4A11-91AA-000000000004",
+      "text": "Check the time.",
+      "isResolved": false,
+      "created": "2026-01-05T08:00:00Z",
+      "modified": "2026-01-05T08:00:00Z"
+    }
+  ]
+}
