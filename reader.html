@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Wryte Open · Offline reader</title>
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
   <link rel="stylesheet" href="src/reader.css">
   <script defer src="src/rtf.js"></script>
   <script defer src="src/project.js"></script>
@@ -13,10 +14,11 @@
 <body>
   <header>
     <div class="brand">
-      <svg viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M18 28Q11 23 2 25V5Q11 3 18 8Q25 3 34 5V25Q25 23 18 28ZM18 8V28M7 11Q11 10 14 12M7 16Q11 15 14 17M29 11Q25 10 22 12M29 16Q25 15 22 17"/>
-      </svg>
-      Wryte Open
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="brand/wryte-night.svg">
+        <img src="brand/wryte.svg" width="124" height="39" alt="Wryte">
+      </picture>
+      <span>Open</span>
     </div>
     <span class="local">Offline reader</span>
     <button id="close" hidden>Close project</button>

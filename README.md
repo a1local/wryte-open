@@ -1,68 +1,64 @@
-# Wryte Open
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/wryte-open-dark.jpg">
+    <img src="docs/images/wryte-open-light.jpg" width="100%" alt="Wryte Open">
+  </picture>
+</h1>
 
-Read a Wryte manuscript on your own computer. Save a copy of the whole draft, one chapter, a scene or an earlier checkpoint. You can use Wryte Open without Wryte, an account or an internet connection.
+<p align="center">
+  <strong>Read your Wryte manuscript in a browser, even if you no longer have the app.</strong><br>
+  Save a chapter, a scene, an earlier draft or the whole book as plain text or Markdown.
+</p>
 
-## Read a project
+<p align="center">
+  <a href="https://github.com/a1local/wryte-open/archive/refs/heads/main.zip"><strong>Download Wryte Open (ZIP)</strong></a>
+  &nbsp; · &nbsp; <a href="docs/format.md">File format</a>
+  &nbsp; · &nbsp; <a href="docs/developers.md">Developer guide</a>
+  &nbsp; · &nbsp; <a href="https://wryte.net/open/">Website (coming soon)</a>
+</p>
 
-1. Keep this folder together. If you have a ZIP, extract it first. Open [reader.html](reader.html) in a desktop browser that supports folder selection.
-2. Click **Choose project folder** and select a fully downloaded copy of your `.wryte` project. The folder contains `project.json`. On a Mac, if Finder treats the project as one file, duplicate the project and remove the `.wryte` extension from the copy.
-3. Choose **Whole manuscript**, a folder, a text or a checkpoint. Select **Plain text** or **Markdown**, then **Download**. Save the result outside your project.
+## Open your book
 
-Try [The Crossing](examples/The%20Crossing.wryte) first. The ferry leaves at six in the draft. Choose **First pass** under **Departure** to read the earlier version, where it leaves at five. [Night Watch](examples/Night%20Watch.wryte) shows a second format version with a separate planning board.
+1. **Unzip the download.** Keep the folder together and open `reader.html` in a desktop browser.
+2. **Click Choose project folder.** Select a fully downloaded copy of your `.wryte` project. Look for the folder containing `project.json`.
+3. **Choose what to save.** Pick **Whole manuscript**, a chapter, a scene or a checkpoint. Select **Plain text** or **Markdown**, then **Download**. Save the copy outside the project.
 
-The browser may describe folder access as an upload. The page reads files locally. It has no server, analytics or remote assets. You can disconnect first. **Close project** clears the selection and preview. Downloaded copies stay on disk.
+**Your writing stays on your computer.** Some browsers call folder access an upload. Wryte Open reads the files locally, leaves the originals untouched and works with the internet disconnected.
 
-## What you get
+> **On a Mac** · If Finder treats your project as one file, duplicate it first. Remove the `.wryte` extension from the copy, then choose that folder in the reader.
 
-The whole manuscript follows the saved chapter and scene order. It skips excluded branches, Research, boards and Trash. **Include excluded texts** includes omitted drafts within the selected folder. You can also explicitly select an individual excluded scene, research text or trashed text. Check the contents before sharing a copy.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/reader-dark.png">
+  <img src="docs/images/reader-light.png" width="100%" alt="The Crossing open in the reader, with chapters and saved checkpoints on the left and a plain text preview on the right.">
+</picture>
 
-Plain text includes titles and paragraph breaks. Markdown uses headings for the hierarchy and escapes literal markup. The word count covers recovered body text, excluding titles. It can differ from the count in the app. These are reading copies. Keep the original project for formatting, embedded files, links, comments, footnotes, notes, styles and other metadata. See the [file format](docs/format.md) for where to find them.
+### Try a checkpoint
 
-### If something is missing
+Open [The Crossing](examples/The%20Crossing.wryte) from the downloaded `examples` folder. In the current draft, the ferry leaves at six. Choose **First pass** under **Departure**. In that earlier draft, it leaves at five.
 
-- Check that sync has finished and the whole folder is available offline. Work from a copy while the project is closed.
-- A missing, unreadable or ambiguous scene stops normal extraction. **Recover available texts and mark gaps** lets you make an explicitly incomplete copy. Check every warning and missing ID.
-- If the index is damaged, choose **Open one RTF file**. Try an individual file under `Content` or `Snapshots`, or the `TXT.rtf` inside an `.rtfd` directory. A file in Snapshots may contain a different version of the same passage.
-- Never delete an original file to resolve a conflict. Open both copies separately. Wryte Open cannot restore unsaved edits or recreate files that are absent.
+## What the reader saves
 
-## Command line
+| Choose | What you get |
+| --- | --- |
+| **Whole manuscript** | Chapters and scenes in their saved order. Research, boards, Trash and excluded drafts stay out. |
+| **Include excluded texts** | Omitted passages within the selected folder. You can also choose an individual excluded, research or trashed text directly. |
+| **Plain text** | Titles, paragraphs and the words you wrote. |
+| **Markdown** | Headings that follow the structure of your book, with literal punctuation escaped where needed. |
 
-Use Node.js 22 or later. Run the following commands from this repository. There is no dependency installation or build step.
+Keep your original project for images, formatting, links, comments, footnotes, notes and other metadata. The reader counts words in recovered body text, so the total can differ from Wryte’s. Check your copy before sharing it.
 
-```sh
-node cli.js list "examples/The Crossing.wryte"
-node cli.js extract "examples/The Crossing.wryte" --format markdown --output crossing.md
-node cli.js extract "examples/The Crossing.wryte" --item 023C922E-E799-4A11-91AA-000000000002
-node cli.js extract "examples/The Crossing.wryte" --checkpoint 023C922E-E799-4A11-91AA-000000000007
-node cli.js recover "examples/The Crossing.wryte/Content/023C922E-E799-4A11-91AA-000000000003.rtf"
-```
+## Recover a missing passage
 
-Use `list --json` to get the index with IDs, roles, inclusion flags and checkpoints. Use `--include-excluded` for omitted drafts. `--partial` marks missing passages if at least one text is readable. Exit codes are 0 for a completed operation, 1 for a failure and 2 for a partial extraction. Check warnings on standard error even when the command succeeds.
+- **A scene is missing or unreadable.** Check that syncing has finished. Work from a copy with the project closed. Choose **Recover available texts and mark gaps** if you want an incomplete copy with missing sections marked.
+- **The project won’t open.** Choose **Open one RTF file** and look in `Content` for the current text or `Snapshots` for earlier versions. Inside an `.rtfd` folder, choose `TXT.rtf`.
+- **Two files appear to contain the same scene.** Keep both and open them separately. The reader cannot recover unsaved edits or recreate absent files.
 
-Output goes to standard output unless you specify `--output`, which requires a new file and an existing parent directory outside the project. Prefer this option to shell redirection, which can overwrite a file before the reader starts.
+The [file format guide](docs/format.md) explains how to match a title to a file by hand. The [developer guide](docs/developers.md) covers the command line, JavaScript library, supported formats and tests. The second example, [Night Watch](examples/Night%20Watch.wryte), includes a planning board.
 
-## Library
+## Help and licence
 
-```js
-const { readProject, recoverText, readRTF, countWords } = require('./src')
+For help, contact [hello@wryte.net](mailto:hello@wryte.net). Use fictional text when reporting a problem. Keep manuscripts, private notes and personal file paths out of issue reports.
 
-async function example() {
-  const project = await readProject('examples/The Crossing.wryte')
-  const chapter = project.items.find(item => item.title === 'The ferry')
-  const copy = await project.extract({ item: chapter.id, format: 'markdown' })
-  console.log(copy.text, copy.wordCount, copy.warnings)
-}
-example().catch(console.error)
-```
+The [MIT licence](LICENSE) covers the code, documentation and fictional examples. You keep the rights to your writing. Wryte’s logo and artwork in `brand/` and `docs/images/` are separate from the code licence.
 
-- `readProject(directory)` resolves to an object with `title`, `version`, ordered `items` and `extract(options)`. The index is read first. Scene bodies are loaded only when requested.
-- `extract` accepts an optional `item` or `checkpoint` UUID, `format` of `text` or `markdown`, and the booleans `includeExcluded` and `partial`. Its promise yields `text`, `headings` (level and UTF-16 start and exclusive end offsets), `documents`, `wordCount`, `missing` and `warnings`.
-- `recoverText(path)` reads a standalone RTF file asynchronously. `readRTF(bytes)` accepts a Uint8Array synchronously. Both return text and warnings. `countWords(string)` counts whitespace-separated tokens containing a Unicode letter or number.
-
-## Limits and development
-
-The reader handles project formats 1 and 2, ordinary RTF and directory-based RTFD. It reads the RTF text controls used by Wryte. Some external RTF dialects, complex tables, legacy encodings and single-file RTFD need another reader. The browser and project library limit each loaded file to 64 MiB. Use trusted local copies. A successful extraction cannot verify that every original passage survived earlier edits or sync.
-
-Run `npm test` for the library, recovery and command-line checks. For a browser check, open both examples, compare a downloaded draft with the CLI output, select a checkpoint and try an individual RTF. Include a small fictional test case with fixes. Never attach a real manuscript, screenshots of private notes or personal paths to an issue. Report sensitive problems privately to hello@wryte.net.
-
-[MIT licence](LICENSE) for this repository. Writers retain the rights to their own manuscripts.
+[Wryte for Mac, Windows, iPad and iPhone](https://wryte.net/) · [Support](https://wryte.net/support/)
